@@ -1,285 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trade with munaf</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-body{
-    background:radial-gradient(circle at top,#111,#000);
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:20px;
-    color:#fff;
-}
-
-/* GOLD BORDER */
-.wrapper{
-    padding:2px;
-    border-radius:28px;
-    background:linear-gradient(120deg,#f5c400,#fff1a8,#f5c400);
-    background-size:300% 300%;
-    animation:borderMove 4s linear infinite;
-}
-@keyframes borderMove{
-    0%{background-position:0% 50%}
-    100%{background-position:100% 50%}
-}
-
-/* MAIN CARD */
-.container{
-    max-width:420px;
-    width:100%;
-    background:linear-gradient(180deg,#151515,#0a0a0a);
-    border-radius:26px;
-    padding:30px 22px;
-    box-shadow:0 25px 60px rgba(0,0,0,0.9);
-}
-
-/* PROFILE */
-.profile{
-    text-align:center;
-}
-.profile img{
-    width:120px;
-    height:120px;
-    border-radius:50%;
-    padding:4px;
-    background:linear-gradient(135deg,#f5c400,#ffef9f);
-    object-fit:cover;
-    display:block;
-    margin:auto;
-}
-.name{
-    margin-top:16px;
-    font-size:27px;
-    font-weight:700;
-    background:linear-gradient(90deg,#f5c400,#fff2b0);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-}
-.crowns{
-    display:flex;
-    justify-content:space-between;
-    padding:0 42px;
-    margin-top:-12px;
-}
-.crowns span{
-    font-size:22px;
-    color:#f5c400;
-}
-.trust{
-    margin-top:8px;
-    font-size:14px;
-    color:#d9d9d9;
-}
-.trust span{
-    color:#2ecc71;
-    font-weight:700;
-}
-
-/* LIVE MEMBER COUNTER */
-.counter{
-    margin:16px 0;
-    background:rgba(255,255,255,0.06);
-    border:1px solid rgba(255,255,255,0.1);
-    padding:12px;
-    border-radius:14px;
-    text-align:center;
-}
-.counter b{
-    color:#2ecc71;
-    font-size:20px;
-}
-
-/* BADGES */
-.badges{
-    display:flex;
-    gap:12px;
-    justify-content:center;
-    margin:18px 0;
-}
-.badge{
-    background:rgba(255,255,255,0.06);
-    padding:9px 16px;
-    border-radius:14px;
-    font-size:13px;
-}
-
-/* HEARTBEAT */
-@keyframes heartbeat{
-    0%{transform:scale(1);}
-    20%{transform:scale(1.06);}
-    40%{transform:scale(1);}
-    60%{transform:scale(1.06);}
-    100%{transform:scale(1);}
-}
-
-/* TELEGRAM BUTTON */
-.telegram-btn{
-    margin:26px 0;
-}
-.telegram-btn a{
-    display:block;
-    background:linear-gradient(90deg,#007bff,#00c6ff);
-    padding:17px;
-    text-align:center;
-    border-radius:32px;
-    font-size:18px;
-    font-weight:700;
-    color:#fff;
-    text-decoration:none;
-    box-shadow:0 0 25px rgba(0,153,255,0.8);
-    position:relative;
-    overflow:hidden;
-    animation:heartbeat 2.2s infinite;
-}
-
-/* PLUS EFFECT */
-.plus{
-    position:absolute;
-    right:14px;
-    top:50%;
-    transform:translateY(-50%);
-    width:36px;
-    height:36px;
-    border-radius:50%;
-    background:#00c6ff;
-    color:#fff;
-    font-size:22px;
-    font-weight:700;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    box-shadow:0 0 15px rgba(0,198,255,0.9);
-}
-.plus::after{
-    content:"";
-    position:absolute;
-    inset:-6px;
-    border-radius:50%;
-    border:2px solid rgba(0,198,255,0.7);
-    animation:pulse 1.6s infinite;
-}
-@keyframes pulse{
-    0%{transform:scale(0.7);opacity:1;}
-    100%{transform:scale(1.4);opacity:0;}
-}
-
-/* FEATURES */
-.features{
-    margin-top:20px;
-}
-.feature{
-    background:rgba(255,255,255,0.05);
-    padding:15px;
-    border-radius:16px;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin-bottom:14px;
-    border:1px solid rgba(255,255,255,0.08);
-}
-.feature span{
-    color:#2ecc71;
-    font-size:19px;
-}
-
-.footer{
-    text-align:center;
-    margin-top:18px;
-    font-size:15px;
-    font-weight:600;
-    background:linear-gradient(90deg,#00f2fe,#4facfe);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-}
-</style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1050667287556239');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1050667287556239&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05090e">
+  <title>Trade With Munaaf | Trading Learning Community</title>
+  <meta name="description" content="Learn market concepts, chart reading and risk-management basics through The Trade Room Telegram community.">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #f5f7fb;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(12,73,111,.40), transparent 38%),
+        linear-gradient(180deg, #07111a 0%, #030609 52%, #000 100%);
+    }
+    .page {
+      width: min(100%, 960px);
+      margin: 0 auto;
+      padding: 22px 28px 34px;
+      text-align: center;
+    }
+    .logo {
+      display: block;
+      width: clamp(145px, 25vw, 230px);
+      height: auto;
+      margin: -6px auto 28px;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.45));
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border: 1px solid #237ca9;
+      border-radius: 999px;
+      color: #64c5ff;
+      background: rgba(7,28,43,.78);
+      font-size: clamp(13px, 2.1vw, 20px);
+      font-weight: 700;
+      letter-spacing: 1.1px;
+    }
+    h1 {
+      margin: 24px 0 20px;
+      font-size: clamp(32px, 5.3vw, 56px);
+      line-height: 1.1;
+      letter-spacing: .4px;
+    }
+    .intro {
+      max-width: 790px;
+      margin: 0 auto 38px;
+      color: #c4cbd3;
+      font-size: clamp(17px, 2.6vw, 27px);
+      line-height: 1.55;
+    }
+    .telegram-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 112px;
+      padding: 20px 16px;
+      border: 2px solid #a6ddff;
+      border-radius: 25px;
+      color: #fff;
+      background: linear-gradient(110deg, #1598dc 0%, #0874b8 58%, #07558d 100%);
+      box-shadow: 0 10px 30px rgba(0,133,210,.22), inset 0 1px 0 rgba(255,255,255,.2);
+      text-decoration: none;
+      font-size: clamp(20px, 3.7vw, 36px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: .3px;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .telegram-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .telegram-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .subline {
+      margin: 16px 0 32px;
+      color: #9eabb8;
+      font-size: clamp(14px, 2.2vw, 20px);
+    }
+    .features {
+      margin: 0 0 34px;
+      padding: 36px 34px 20px;
+      border: 1px solid #30363d;
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(13,18,23,.98), rgba(8,13,17,.98));
+      text-align: left;
+      box-shadow: 0 16px 38px rgba(0,0,0,.22);
+    }
+    .features h2 {
+      margin: 0 0 26px;
+      text-align: center;
+      font-size: clamp(23px, 3.2vw, 34px);
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      min-height: 94px;
+      padding: 16px 2px;
+      border-bottom: 1px solid #2b3036;
+      color: #e1e5eb;
+      font-size: clamp(17px, 2.6vw, 26px);
+      line-height: 1.35;
+    }
+    .feature:last-child { border-bottom: 0; }
+    .feature-icon {
+      flex: 0 0 48px;
+      width: 48px;
+      text-align: center;
+      font-size: 34px;
+    }
+    .disclaimer {
+      margin-top: 34px;
+      padding: 24px 22px;
+      border: 1px solid #292d32;
+      border-radius: 22px;
+      color: #aeb6c0;
+      background: rgba(7,9,12,.8);
+      font-size: clamp(14px, 2vw, 19px);
+      line-height: 1.65;
+    }
+    .disclaimer strong { color: #ffd34d; }
+    @media (max-width: 600px) {
+      .page { width: 100%; max-width: 100%; padding: 12px 14px 20px; }
+      .logo { width: 128px; margin: 0 auto 16px; }
+      .eyebrow { gap: 7px; padding: 8px 13px; font-size: 11px; letter-spacing: .55px; }
+      h1 { margin: 17px 0 12px; font-size: clamp(25px, 7vw, 32px); line-height: 1.12; }
+      .intro { max-width: 100%; margin: 0 auto 22px; font-size: 14px; line-height: 1.45; }
+      .telegram-btn { min-height: 58px; padding: 13px 10px; border-radius: 15px; font-size: 17px; line-height: 1.2; }
+      .subline { margin: 10px 0 20px; font-size: 12px; }
+      .features { margin-bottom: 20px; padding: 21px 15px 9px; border-radius: 18px; }
+      .features h2 { margin-bottom: 13px; font-size: 19px; }
+      .feature { min-height: 61px; gap: 10px; padding: 10px 0; font-size: 14px; line-height: 1.3; }
+      .feature-icon { flex: 0 0 30px; width: 30px; font-size: 23px; }
+      .disclaimer { margin-top: 20px; padding: 13px 12px; border-radius: 15px; font-size: 11px; line-height: 1.5; }
+    }
+    @media (max-width: 360px) {
+      .page { padding-left: 11px; padding-right: 11px; }
+      .eyebrow { font-size: 10px; }
+      .telegram-btn { font-size: 15px; }
+      .feature { font-size: 13px; }
+    }
+  </style>
 </head>
-
 <body>
+  <main class="page">
+    <!-- Keep gujarati-trader-logo.png in the same folder as this HTML file. -->
+    <img class="logo" src="logo.png" alt="Gujarati Trader logo">
 
-<div class="wrapper">
-<div class="container">
+    <div class="eyebrow"><span aria-hidden="true">📈</span> TRADING LEARNING COMMUNITY</div>
 
-    <div class="profile">
-        <!-- LOGO -->
-        <img src="logo.png" alt="Logo">
+    <h1>Trade With Munaaf</h1>
+    <p class="intro">
+      Learn market concepts, chart reading and risk-management
+      basics through our Telegram community.
+    </p>
 
-        <div class="crowns">
-            <span>👑</span>
-            <span>👑</span>
-        </div>
+    <!-- Replace the URL below with your real Telegram channel or bot link. -->
+    <a class="telegram-btn"
+       href="https://t.me/+IWEkZNRp0IAwNWU1"
+       target="_blank"
+       rel="noopener noreferrer">
+      JOIN FREE TELEGRAM CHANNEL
+    </a>
+    <p class="subline">Free access • Educational content • Telegram</p>
 
-        <div class="name">Trade with munaf™</div>
-        <div class="trust"><span>✔</span> Trusted learning community</div>
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">What You Can Explore</h2>
+      <div class="feature"><span class="feature-icon" aria-hidden="true">📊</span><span>Market analysis and educational discussions</span></div>
+      <div class="feature"><span class="feature-icon" aria-hidden="true">📈</span><span>Nifty &amp; market chart-reading concepts</span></div>
+      <div class="feature"><span class="feature-icon" aria-hidden="true">🎯</span><span>Technical-analysis learning concepts</span></div>
+      <div class="feature"><span class="feature-icon" aria-hidden="true">🛡️</span><span>Risk-management and trading awareness</span></div>
+      <div class="feature"><span class="feature-icon" aria-hidden="true">🚀</span><span>Regular educational market updates</span></div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>⚠️</strong> Educational purpose only. Trading and investing involve risk.
+      Please make decisions according to your own research and risk tolerance.
     </div>
-
-    <div class="counter">
-        👥 Active Members: <b id="memberCount">12,480</b>
-    </div>
-
-    <div class="badges">
-        <div class="badge">24/7 Updates</div>
-        <div class="badge">Free to Join</div>
-    </div>
-
-    <div class="telegram-btn">
-        <a href="https://t.me/+IWEkZNRp0IAwNWU1" target="_blank">
-            🚀 Join on Telegram
-            <div class="plus">+</div>
-        </a>
-    </div>
-
-    <div class="features">
-        <div class="feature"><span>✔</span> Market Insights & Discussions</div>
-        <div class="feature"><span>✔</span> Learn with Experts</div>
-        <div class="feature"><span>✔</span> Practical Strategies</div>
-    </div>
-
-    <div class="footer">
-        ⚡ Stay Ahead with Smart Learning
-    </div>
-
-</div>
-</div>
-
-<script>
-let count = 12480;
-setInterval(()=>{
-    count += Math.floor(Math.random()*3);
-    document.getElementById("memberCount").innerText = count.toLocaleString();
-},3000);
-</script>
-
+  </main>
 </body>
 </html>
-
