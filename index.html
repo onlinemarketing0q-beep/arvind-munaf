@@ -2,152 +2,463 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#05090e">
-  <title>Trade With Munaaf | Trading Learning Community</title>
-  <meta name="description" content="Learn market concepts, chart reading and risk-management basics through The Trade Room Telegram community.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+  <!-- Primary SEO -->
+  <title>Gujarati Trader | Educational Stock Market Learning Community</title>
+  <meta name="description" content="Gujarati Trader is an educational stock market learning community. Learn Nifty & BankNifty chart reading, intraday market practice, risk management and trading psychology in Gujarati. Join our Telegram.">
+  <meta name="keywords" content="Gujarati Trader, stock market learning, Nifty, BankNifty, intraday practice, chart reading, risk management, trading psychology, share market Gujarati, market education">
+  <meta name="author" content="Gujarati Trader">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://market163wsh.pages.dev/">
+
+  <!-- Site verification (paste your codes from Google Search Console / Bing Webmaster) -->
+  <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE">
+  <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE">
+
+  <!-- Theme & App -->
+  <meta name="theme-color" content="#0a0e1a">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gujarati Trader">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gujarati Trader">
+  <meta property="og:title" content="Gujarati Trader | Educational Stock Market Learning Community">
+  <meta property="og:description" content="Learn stock market basics, Nifty & BankNifty chart reading, intraday practice and risk management in Gujarati.">
+  <meta property="og:url" content="https://market163wsh.pages.dev/">
+  <meta property="og:image" content="https://market163wsh.pages.dev/logo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="gu_IN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gujarati Trader | Stock Market Learning">
+  <meta name="twitter:description" content="Educational stock market community. Learn chart reading, intraday practice and risk management.">
+  <meta name="twitter:image" content="https://market163wsh.pages.dev/logo.png">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Gujarati Trader",
+    "url": "https://market163wsh.pages.dev/",
+    "logo": "https://market163wsh.pages.dev/logo.png",
+    "description": "Educational stock market learning community in Gujarati.",
+    "sameAs": ["https://t.me/+WVZYWLsuKuQyNmNl"]
+  }
+  </script>
+
   <style>
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
+    :root {
+      --bg: #070a12;
+      --card: rgba(18, 24, 40, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --gold: #f5b800;
+      --green: #22c55e;
+      --pink: #ff3d8b;
+      --blue: #3b82f6;
+      --violet: #a855f7;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
     body {
-      margin: 0;
-      width: 100%;
+      font-family: "Inter", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      color: #f5f7fb;
-      font-family: Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(12,73,111,.40), transparent 38%),
-        linear-gradient(180deg, #07111a 0%, #030609 52%, #000 100%);
+      -webkit-font-smoothing: antialiased;
     }
-    .page {
-      width: min(100%, 960px);
+
+    /* Background grid & glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow.one { width: 420px; height: 420px; background: var(--pink); top: -120px; left: -120px; }
+    .glow.two { width: 420px; height: 420px; background: var(--blue); bottom: -120px; right: -120px; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 22px 28px 34px;
-      text-align: center;
+      padding: 0 20px 40px;
     }
-    .logo {
-      display: block;
-      width: clamp(145px, 25vw, 230px);
-      height: auto;
-      margin: -6px auto 28px;
-      filter: drop-shadow(0 8px 18px rgba(0,0,0,.45));
+
+    /* Ticker */
+    .ticker {
+      background: #0b1020;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    .eyebrow {
+    .ticker-track {
+      display: inline-flex;
+      gap: 40px;
+      padding: 10px 0;
+      animation: scroll 25s linear infinite;
+    }
+    .ticker-item {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px 24px;
-      border: 1px solid #237ca9;
-      border-radius: 999px;
-      color: #64c5ff;
-      background: rgba(7,28,43,.78);
-      font-size: clamp(13px, 2.1vw, 20px);
-      font-weight: 700;
-      letter-spacing: 1.1px;
+      gap: 8px;
     }
-    h1 {
-      margin: 24px 0 20px;
-      font-size: clamp(32px, 5.3vw, 56px);
-      line-height: 1.1;
-      letter-spacing: .4px;
+    .ticker-item::before {
+      content: "";
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
     }
-    .intro {
-      max-width: 790px;
-      margin: 0 auto 38px;
-      color: #c4cbd3;
-      font-size: clamp(17px, 2.6vw, 27px);
-      line-height: 1.55;
+    .ticker-item.up { color: var(--green); }
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.6s infinite;
     }
-    .telegram-btn {
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 48px 0 28px;
+      animation: fadeUp .8s ease both;
+    }
+    .logo-ring {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto;
+      border-radius: 50%;
+      padding: 6px;
+      background: conic-gradient(from 0deg, var(--gold), #fff3b0, var(--gold), #b57f00, var(--gold));
+      box-shadow: 0 0 40px rgba(245, 184, 0, 0.45), 0 0 90px rgba(245, 184, 0, 0.2);
+      animation: spin 8s linear infinite;
+    }
+    .logo-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: #fff;
+      overflow: hidden;
+      animation: spin-reverse 8s linear infinite;
+    }
+    .logo-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin-reverse { to { transform: rotate(-360deg); } }
+
+    .brand {
+      margin-top: 26px;
+      font-size: 30px;
+      font-weight: 800;
+      font-family: "Noto Sans Gujarati", "Inter", sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      min-height: 112px;
-      padding: 20px 16px;
-      border: 2px solid #a6ddff;
-      border-radius: 25px;
-      color: #fff;
-      background: linear-gradient(110deg, #1598dc 0%, #0874b8 58%, #07558d 100%);
-      box-shadow: 0 10px 30px rgba(0,133,210,.22), inset 0 1px 0 rgba(255,255,255,.2);
-      text-decoration: none;
-      font-size: clamp(20px, 3.7vw, 36px);
-      line-height: 1.2;
-      font-weight: 800;
-      letter-spacing: .3px;
-      transition: transform .18s ease, filter .18s ease;
+      gap: 14px;
     }
-    .telegram-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .telegram-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-    .subline {
-      margin: 16px 0 32px;
-      color: #9eabb8;
-      font-size: clamp(14px, 2.2vw, 20px);
+    .brand .diamond {
+      color: var(--gold);
+      font-size: 16px;
+      text-shadow: 0 0 12px var(--gold);
     }
-    .features {
-      margin: 0 0 34px;
-      padding: 36px 34px 20px;
-      border: 1px solid #30363d;
-      border-radius: 30px;
-      background: linear-gradient(145deg, rgba(13,18,23,.98), rgba(8,13,17,.98));
-      text-align: left;
-      box-shadow: 0 16px 38px rgba(0,0,0,.22);
+    .verified {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
     }
-    .features h2 {
-      margin: 0 0 26px;
+    .verified::before, .verified::after {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .verified::after { transform: scaleX(-1); }
+
+    .headline {
+      margin-top: 42px;
       text-align: center;
-      font-size: clamp(23px, 3.2vw, 34px);
+      animation: fadeUp .8s .15s ease both;
+    }
+    .headline h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+    .headline h1 .grad {
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .headline p {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    /* CTA */
+    .cta-wrap {
+      margin-top: 36px;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .cta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 18px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff3d8b, #a855f7, #3b82f6);
+      background-size: 200% 100%;
+      box-shadow: 0 12px 40px rgba(168, 85, 247, 0.45);
+      transition: transform .25s ease, box-shadow .25s ease, background-position .6s ease;
+      animation: shimmer 4s linear infinite;
+    }
+    .cta:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 50px rgba(168, 85, 247, 0.6);
+    }
+    .cta:active { transform: scale(0.98); }
+    .cta .tg-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .cta .tg-icon svg { width: 16px; height: 16px; fill: #3b82f6; }
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 61, 139, 0.5);
+      animation: ring 2s ease-out infinite;
+      pointer-events: none;
+    }
+    .cta-note {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @keyframes ring {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .35; }
+    }
+
+    /* Features */
+    .features {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      animation: fadeUp .8s .45s ease both;
     }
     .feature {
+      position: relative;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: transform .25s ease, border-color .25s ease;
+      overflow: hidden;
+    }
+    .feature::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, var(--accent-glow, transparent), transparent 70%);
+      opacity: .6;
+      pointer-events: none;
+    }
+    .feature:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent, var(--gold));
+    }
+    .feature-head {
       display: flex;
       align-items: center;
-      gap: 22px;
-      min-height: 94px;
-      padding: 16px 2px;
-      border-bottom: 1px solid #2b3036;
-      color: #e1e5eb;
-      font-size: clamp(17px, 2.6vw, 26px);
-      line-height: 1.35;
+      gap: 10px;
+      margin-bottom: 8px;
+      position: relative;
     }
-    .feature:last-child { border-bottom: 0; }
-    .feature-icon {
-      flex: 0 0 48px;
-      width: 48px;
+    .check {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      flex-shrink: 0;
+    }
+    .feature-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .feature-desc {
+      position: relative;
+      font-size: 14px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+    .f-blue   { --accent: #60a5fa; --accent-glow: rgba(59,130,246,.25); }
+    .f-pink   { --accent: #f472b6; --accent-glow: rgba(244,114,182,.25); }
+    .f-green  { --accent: #4ade80; --accent-glow: rgba(34,197,94,.25); }
+    .f-gold   { --accent: #fbbf24; --accent-glow: rgba(245,184,0,.25); }
+
+    /* Trust strip */
+    .trust {
+      margin-top: 36px;
+      display: flex;
+      justify-content: space-around;
       text-align: center;
-      font-size: 34px;
+      padding: 18px 10px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      animation: fadeUp .8s .6s ease both;
     }
-    .disclaimer {
-      margin-top: 34px;
-      padding: 24px 22px;
-      border: 1px solid #292d32;
-      border-radius: 22px;
-      color: #aeb6c0;
-      background: rgba(7,9,12,.8);
-      font-size: clamp(14px, 2vw, 19px);
-      line-height: 1.65;
+    .trust div strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--gold), #fff3b0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    .disclaimer strong { color: #ffd34d; }
-    @media (max-width: 600px) {
-      .page { width: 100%; max-width: 100%; padding: 12px 14px 20px; }
-      .logo { width: 128px; margin: 0 auto 16px; }
-      .eyebrow { gap: 7px; padding: 8px 13px; font-size: 11px; letter-spacing: .55px; }
-      h1 { margin: 17px 0 12px; font-size: clamp(25px, 7vw, 32px); line-height: 1.12; }
-      .intro { max-width: 100%; margin: 0 auto 22px; font-size: 14px; line-height: 1.45; }
-      .telegram-btn { min-height: 58px; padding: 13px 10px; border-radius: 15px; font-size: 17px; line-height: 1.2; }
-      .subline { margin: 10px 0 20px; font-size: 12px; }
-      .features { margin-bottom: 20px; padding: 21px 15px 9px; border-radius: 18px; }
-      .features h2 { margin-bottom: 13px; font-size: 19px; }
-      .feature { min-height: 61px; gap: 10px; padding: 10px 0; font-size: 14px; line-height: 1.3; }
-      .feature-icon { flex: 0 0 30px; width: 30px; font-size: 23px; }
-      .disclaimer { margin-top: 20px; padding: 13px 12px; border-radius: 15px; font-size: 11px; line-height: 1.5; }
+    .trust div span {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .5px;
+      text-transform: uppercase;
     }
-    @media (max-width: 360px) {
-      .page { padding-left: 11px; padding-right: 11px; }
-      .eyebrow { font-size: 10px; }
-      .telegram-btn { font-size: 15px; }
-      .feature { font-size: 13px; }
+
+    /* Bottom CTA */
+    .cta-bottom {
+      margin-top: 36px;
+      text-align: center;
+      animation: fadeUp .8s .7s ease both;
+    }
+    .cta-bottom h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    /* Disclaimer */
+    footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    footer strong { color: var(--text); }
+    footer .age {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(245,184,0,.12);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 600px) {
+      .wrap { max-width: 560px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
   <!-- Meta Pixel Code -->
@@ -160,49 +471,135 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1114132448342980');
+fbq('init', '1199172259303026');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1114132448342980&ev=PageView&noscript=1"
+src="https://www.facebook.com/tr?id=1199172259303026&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body>
-  <main class="page">
-    <!-- Keep gujarati-trader-logo.png in the same folder as this HTML file. -->
-    <img class="logo" src="logo.png" alt="Gujarati Trader logo">
 
-    <div class="eyebrow"><span aria-hidden="true">📈</span> TRADING LEARNING COMMUNITY</div>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
 
-    <h1>Trade With Munaaf</h1>
-    <p class="intro">
-      Learn market concepts, chart reading and risk-management
-      basics through our Telegram community.
-    </p>
+  <!-- Ticker -->
+  <div class="ticker" aria-label="Market topics ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Risk Mgmt <span class="dot-live"></span></span>
+      <span class="ticker-item">Nifty &amp; BankNifty</span>
+      <span class="ticker-item">Chart Reading</span>
+      <span class="ticker-item">Intraday Practice</span>
+      <span class="ticker-item up">Psychology &amp; Discipline</span>
+      <span class="ticker-item">Doubt Sessions</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Risk Mgmt <span class="dot-live"></span></span>
+      <span class="ticker-item">Nifty &amp; BankNifty</span>
+      <span class="ticker-item">Chart Reading</span>
+      <span class="ticker-item">Intraday Practice</span>
+      <span class="ticker-item up">Psychology &amp; Discipline</span>
+      <span class="ticker-item">Doubt Sessions</span>
+    </div>
+  </div>
 
-    <!-- Replace the URL below with your real Telegram channel or bot link. -->
-    <a class="telegram-btn"
-       href="https://t.me/+IWEkZNRp0IAwNWU1"
-       target="_blank"
-       rel="noopener noreferrer">
-      JOIN FREE TELEGRAM CHANNEL
-    </a>
-    <p class="subline">Free access • Educational content • Telegram</p>
+  <main class="wrap">
 
-    <section class="features" aria-labelledby="features-title">
-      <h2 id="features-title">What You Can Explore</h2>
-      <div class="feature"><span class="feature-icon" aria-hidden="true">📊</span><span>Market analysis and educational discussions</span></div>
-      <div class="feature"><span class="feature-icon" aria-hidden="true">📈</span><span>Nifty &amp; market chart-reading concepts</span></div>
-      <div class="feature"><span class="feature-icon" aria-hidden="true">🎯</span><span>Technical-analysis learning concepts</span></div>
-      <div class="feature"><span class="feature-icon" aria-hidden="true">🛡️</span><span>Risk-management and trading awareness</span></div>
-      <div class="feature"><span class="feature-icon" aria-hidden="true">🚀</span><span>Regular educational market updates</span></div>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="logo-ring">
+        <div class="logo-inner">
+          <img src="logo.png" alt="Gujarati Trader logo" width="190" height="190">
+        </div>
+      </div>
+
+      <div class="brand">
+        <span class="diamond">&#9670;</span>
+        <h2 lang="gu">ગુજરાતી Trader</h2>
+        <span class="diamond">&#9670;</span>
+      </div>
+
+      <div class="verified">Verified Community</div>
     </section>
 
-    <div class="disclaimer">
-      <strong>⚠️</strong> Educational purpose only. Trading and investing involve risk.
-      Please make decisions according to your own research and risk tolerance.
+    <!-- Headline -->
+    <section class="headline">
+      <h1>Educational Stock Market<br><span class="grad">Learning Community</span></h1>
+      <p lang="gu">શીખો શેર બજાર ગુજરાતીમાં &middot; Market Analysis &amp; Education</p>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <a class="cta" href="https://t.me/+WVZYWLsuKuQyNmNl" target="_blank" rel="noopener noreferrer">
+        Join Our Telegram
+        <span class="tg-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.04 15.3l-.4 5.6c.57 0 .82-.25 1.12-.55l2.7-2.58 5.6 4.1c1.03.57 1.76.27 2.04-.95l3.7-17.3c.33-1.53-.55-2.13-1.56-1.76L1.8 9.6c-1.5.58-1.47 1.42-.26 1.8l5.5 1.72 12.77-8.05c.6-.38 1.15-.17.7.22"/></svg>
+        </span>
+      </a>
+      <p class="cta-note">Free educational content &middot; Join in one tap</p>
     </div>
+
+    <!-- Features -->
+    <section class="features" aria-label="What you will learn">
+      <article class="feature f-blue">
+        <div class="feature-head">
+          <span class="check">&#10003;</span>
+          <span class="feature-tag">Nifty &amp; BankNifty</span>
+        </div>
+        <p class="feature-desc">Chart Reading Skills</p>
+      </article>
+
+      <article class="feature f-pink">
+        <div class="feature-head">
+          <span class="check">&#10003;</span>
+          <span class="feature-tag">Intraday</span>
+        </div>
+        <p class="feature-desc">Daily Market Practice</p>
+      </article>
+
+      <article class="feature f-green">
+        <div class="feature-head">
+          <span class="check">&#10003;</span>
+          <span class="feature-tag">Risk Mgmt</span>
+        </div>
+        <p class="feature-desc">Psychology &amp; Discipline</p>
+      </article>
+
+      <article class="feature f-gold">
+        <div class="feature-head">
+          <span class="check">&#10003;</span>
+          <span class="feature-tag">Learning Support</span>
+        </div>
+        <p class="feature-desc">Doubt Sessions</p>
+      </article>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="trust" aria-label="Community highlights">
+      <div><strong>Daily</strong><span>Market Practice</span></div>
+      <div><strong>Gujarati</strong><span>Language</span></div>
+      <div><strong>24/7</strong><span>Learning Access</span></div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-bottom">
+      <h2>Start Learning Today</h2>
+      <a class="cta" href="https://t.me/+WVZYWLsuKuQyNmNl" target="_blank" rel="noopener noreferrer">
+        Join Our Telegram
+        <span class="tg-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9.04 15.3l-.4 5.6c.57 0 .82-.25 1.12-.55l2.7-2.58 5.6 4.1c1.03.57 1.76.27 2.04-.95l3.7-17.3c.33-1.53-.55-2.13-1.56-1.76L1.8 9.6c-1.5.58-1.47 1.42-.26 1.8l5.5 1.72 12.77-8.05c.6-.38 1.15-.17.7.22"/></svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- Footer / Disclaimer -->
+    <footer>
+      <p><strong>Risk Disclaimer:</strong> All content provided here is for educational purposes only. We are not SEBI registered analysts. Stock market investments are subject to market risks. Please read all related documents carefully before investing.</p>
+      <span class="age">18+ only</span>
+      <p style="margin-top:14px;">&copy; 2026 Gujarati Trader. All rights reserved.</p>
+    </footer>
+
   </main>
+
 </body>
 </html>
